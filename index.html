@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ultra Realistic Bouquet</title>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#f4f4f4;
+}
+
+input, textarea{
+    padding:10px;
+    width:80%;
+    margin:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    background:#b3003c;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#bouquetArea{
+    margin-top:30px;
+    padding:20px;
+}
+
+.bouquet-wrapper{
+    position:relative;
+    width:500px;
+    height:600px;
+    margin:auto;
+}
+
+.flower{
+    position:absolute;
+    width:120px;
+    transform:translate(-50%, -50%);
+}
+
+.wrap{
+    position:absolute;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%);
+    width:300px;
+}
+
+.ribbon{
+    position:absolute;
+    bottom:60px;
+    left:50%;
+    transform:translateX(-50%);
+    width:150px;
+}
+
+.letter{
+    margin-top:20px;
+    padding:20px;
+    background:#fff0f6;
+    border-radius:15px;
+    width:80%;
+    margin:auto;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🌹 Ultra Realistic Bouquet Maker 🌹</h2>
+
+<input type="text" id="flowerInput" placeholder="rose, tulip, lily">
+<br>
+<textarea id="letterInput" rows="4" placeholder="Write your custom letter here"></textarea>
+<br>
+
+<button onclick="createBouquet()">Create Bouquet</button>
+<button onclick="downloadBouquet()">Download</button>
+
+<div id="bouquetArea">
+
+<div class="bouquet-wrapper" id="bouquetWrapper"></div>
+
+<div class="letter" id="letterDisplay"></div>
+
+</div>
+
+<script>
+
+function getFlowerImage(name){
+    name = name.toLowerCase().trim();
+
+    if(name.includes("rose")) return "images/rose.png";
+    if(name.includes("tulip")) return "images/tulip.png";
+    if(name.includes("lily")) return "images/lily.png";
+
+    return "images/rose.png";
+}
+
+function createBouquet(){
+
+    let wrapper = document.getElementById("bouquetWrapper");
+    wrapper.innerHTML = "";
+
+    let flowers = document.getElementById("flowerInput").value.split(",");
+
+    let centerX = 250;
+    let centerY = 180;
+    let radius = 140;
+
+    let total = flowers.length * 5;
+
+    for(let i=0;i<total;i++){
+
+        let flowerName = flowers[i % flowers.length];
+        let imgSrc = getFlowerImage(flowerName);
+
+        let angle = (i / total) * (2 * Math.PI);
+
+        let x = centerX + radius * Math.cos(angle);
+        let y = centerY + radius * Math.sin(angle);
+
+        let img = document.createElement("img");
+        img.src = imgSrc;
+        img.className = "flower";
+        img.style.left = x + "px";
+        img.style.top = y + "px";
+        img.style.transform = `translate(-50%, -50%) rotate(${Math.random()*40-20}deg)`;
+
+        wrapper.appendChild(img);
+    }
+
+    // wrapping paper
+    let wrap = document.createElement("img");
+    wrap.src = "images/wrap.png";
+    wrap.className = "wrap";
+    wrapper.appendChild(wrap);
+
+    // ribbon
+    let ribbon = document.createElement("img");
+    ribbon.src = "images/ribbon.png";
+    ribbon.className = "ribbon";
+    wrapper.appendChild(ribbon);
+
+    document.getElementById("letterDisplay").innerHTML =
+        "<b>💌 Your Letter:</b><br><br>" +
+        document.getElementById("letterInput").value;
+}
+
+function downloadBouquet(){
+    html2canvas(document.querySelector("#bouquetArea")).then(canvas=>{
+        let link = document.createElement("a");
+        link.download = "real-bouquet.png";
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+
+</script>
+
+</body>
+</html>
